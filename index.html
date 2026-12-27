@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React.js Interview Mastery Guide 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1628;
+    --bg3: #141d35;
+    --card: #171f38;
+    --border: #1e2d50;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #10b981;
+    --accent5: #f43f5e;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --glow: rgba(0,212,255,0.15);
+    --glow2: rgba(124,58,237,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--accent);
+    padding: 1rem 0;
+    margin-right: 2rem;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links {
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none; flex: 1;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: var(--text2); text-decoration: none;
+    font-size: 0.78rem; font-weight: 500;
+    padding: 1rem 0.9rem; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav-btn {
+    margin-left: auto; padding: 0.45rem 1.1rem;
+    background: var(--accent); color: #000;
+    border: none; border-radius: 6px;
+    font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: #00b8d9; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    text-align: center; padding: 5rem 2rem 4rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,255,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 80% 100%, rgba(124,58,237,0.06) 0%, transparent 70%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent); padding: 0.35rem 1rem;
+    border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+    margin-bottom: 1.5rem; letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 1.2rem;
+  }
+  .hero p {
+    color: var(--text2); font-size: 1.1rem;
+    max-width: 600px; margin: 0 auto 2rem;
+  }
+  .stats-row {
+    display: flex; justify-content: center; gap: 3rem;
+    flex-wrap: wrap; margin-top: 2rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: var(--accent); display: block;
+  }
+  .stat-label { color: var(--text3); font-size: 0.8rem; }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .section { padding: 4rem 0; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800;
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-title .icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .section-sub { color: var(--text2); margin-bottom: 2.5rem; font-size: 0.95rem; }
+  .divider { height: 1px; background: var(--border); margin: 0; }
+
+  /* CATEGORY BAR */
+  .cat-bar {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .cat-tag {
+    padding: 0.3rem 0.9rem; border-radius: 50px;
+    font-size: 0.75rem; font-weight: 600;
+    border: 1px solid; cursor: default;
+  }
+  .cat-cyan { background: rgba(0,212,255,0.1); border-color: rgba(0,212,255,0.3); color: var(--accent); }
+  .cat-purple { background: rgba(124,58,237,0.1); border-color: rgba(124,58,237,0.3); color: #a78bfa; }
+  .cat-amber { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: var(--accent3); }
+  .cat-green { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: var(--accent4); }
+  .cat-rose { background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.3); color: var(--accent5); }
+
+  /* Q&A CARDS */
+  .qa-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    page-break-inside: avoid;
+  }
+  .qa-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    box-shadow: 0 0 30px rgba(0,212,255,0.06);
+  }
+  .qa-header {
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    cursor: pointer; user-select: none;
+    background: linear-gradient(to right, rgba(255,255,255,0.02), transparent);
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; font-weight: 600;
+    color: var(--accent); background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px; padding: 0.2rem 0.5rem;
+    min-width: 40px; text-align: center;
+    margin-top: 2px;
+  }
+  .q-num.purple { color: #a78bfa; background: rgba(124,58,237,0.1); border-color: rgba(124,58,237,0.2); }
+  .q-num.amber { color: var(--accent3); background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.2); }
+  .q-num.green { color: var(--accent4); background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.2); }
+  .q-num.rose { color: var(--accent5); background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.2); }
+  .q-text {
+    font-weight: 600; font-size: 1rem;
+    color: var(--text); flex: 1;
+    font-family: 'Syne', sans-serif;
+  }
+  .qa-toggle {
+    color: var(--text3); font-size: 1.2rem;
+    transition: transform 0.3s; flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .qa-card.open .qa-toggle { transform: rotate(180deg); }
+  .qa-body {
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+  .qa-body p { color: var(--text2); margin-bottom: 1rem; line-height: 1.8; }
+  .qa-body strong { color: var(--text); }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: #0d1117;
+    border: 1px solid #1e2d50;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .code-bar {
+    background: #161b2e;
+    padding: 0.5rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid #1e2d50;
+  }
+  .code-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .code-dot.r { background: #f43f5e; }
+  .code-dot.y { background: #f59e0b; }
+  .code-dot.g { background: #10b981; }
+  .code-lang {
+    margin-left: auto; font-size: 0.7rem;
+    color: var(--text3); font-family: 'JetBrains Mono', monospace;
+  }
+  .code-content {
+    padding: 1.2rem 1.4rem;
+    font-size: 0.82rem; line-height: 1.7;
+    overflow-x: auto;
+    color: #e2e8f0;
+  }
+  .kw { color: #c792ea; }
+  .fn { color: #82aaff; }
+  .str { color: #c3e88d; }
+  .cmt { color: #546e7a; font-style: italic; }
+  .num { color: #f78c6c; }
+  .tag { color: #f07178; }
+  .attr { color: #ffcb6b; }
+  .jsx { color: #89ddff; }
+
+  /* VISUAL DIAGRAMS */
+  .diagram-box {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+    overflow-x: auto;
+  }
+  .diagram-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--text2); margin-bottom: 1.2rem;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* VIRTUAL DOM DIAGRAM */
+  .vdom-grid {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 0; align-items: center;
+  }
+  .dom-tree { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .dom-node {
+    padding: 0.4rem 1rem; border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; font-weight: 600;
+    border: 2px solid;
+    position: relative; min-width: 100px; text-align: center;
+  }
+  .dom-node.changed {
+    animation: pulse-node 2s infinite;
+  }
+  @keyframes pulse-node {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,212,255,0.3); }
+    50% { box-shadow: 0 0 0 6px rgba(0,212,255,0); }
+  }
+  .dom-node.real { background: rgba(124,58,237,0.1); border-color: rgba(124,58,237,0.4); color: #a78bfa; }
+  .dom-node.virtual { background: rgba(0,212,255,0.1); border-color: rgba(0,212,255,0.4); color: var(--accent); }
+  .dom-node.highlight { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.5); color: var(--accent3); }
+  .dom-label {
+    font-family: 'Syne', sans-serif; font-size: 0.7rem;
+    font-weight: 700; text-align: center;
+    margin-bottom: 0.5rem; text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .dom-label.l { color: #a78bfa; }
+  .dom-label.r { color: var(--accent); }
+  .dom-arrow {
+    display: flex; flex-direction: column;
+    align-items: center; padding: 0 1rem;
+    font-size: 1.5rem; color: var(--accent3);
+  }
+  .dom-arrow span { font-size: 0.65rem; color: var(--text3); margin-top: 4px; text-align: center; white-space: nowrap; }
+  .tree-line {
+    width: 2px; height: 20px;
+    background: linear-gradient(to bottom, #333, #333);
+    margin: 0 auto;
+  }
+
+  /* LIFECYCLE DIAGRAM */
+  .lifecycle-flow {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .lc-phase {
+    display: grid; grid-template-columns: 90px 1fr;
+    gap: 1rem; align-items: start;
+    margin-bottom: 1rem;
+  }
+  .lc-label {
+    font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 0.4rem 0.6rem; border-radius: 6px;
+    text-align: center; border: 1px solid;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .lc-label.mount { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: var(--accent4); }
+  .lc-label.update { background: rgba(0,212,255,0.1); border-color: rgba(0,212,255,0.3); color: var(--accent); }
+  .lc-label.unmount { background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.3); color: var(--accent5); }
+  .lc-steps { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .lc-step {
+    padding: 0.35rem 0.75rem; border-radius: 6px;
+    font-size: 0.75rem; font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .lc-step.active { background: rgba(0,212,255,0.15); border-color: rgba(0,212,255,0.4); color: var(--accent); }
+  .lc-arrow { color: var(--text3); font-size: 0.9rem; }
+
+  /* HOOKS COMPARISON */
+  .hooks-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem; margin: 1rem 0;
+  }
+  .hook-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem;
+  }
+  .hook-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .hook-desc { font-size: 0.8rem; color: var(--text2); line-height: 1.6; }
+
+  /* COMPARISON TABLE */
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .cmp-table th {
+    background: rgba(0,212,255,0.08); color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.7rem 1rem; text-align: left;
+    border-bottom: 2px solid rgba(0,212,255,0.2);
+  }
+  .cmp-table td {
+    padding: 0.65rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top; color: var(--text2);
+  }
+  .cmp-table tr:last-child td { border-bottom: none; }
+  .cmp-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .badge {
+    display: inline-block; padding: 0.2rem 0.5rem;
+    border-radius: 4px; font-size: 0.7rem; font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .badge-c { background: rgba(0,212,255,0.1); color: var(--accent); }
+  .badge-p { background: rgba(124,58,237,0.1); color: #a78bfa; }
+  .badge-a { background: rgba(245,158,11,0.1); color: var(--accent3); }
+
+  /* INFO BOXES */
+  .info-box {
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    border-left: 3px solid;
+    margin: 1rem 0;
+    font-size: 0.87rem;
+  }
+  .info-box.tip { background: rgba(16,185,129,0.07); border-color: var(--accent4); }
+  .info-box.warn { background: rgba(245,158,11,0.07); border-color: var(--accent3); }
+  .info-box.note { background: rgba(0,212,255,0.07); border-color: var(--accent); }
+  .info-box strong { display: block; margin-bottom: 0.3rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-box.tip strong { color: var(--accent4); }
+  .info-box.warn strong { color: var(--accent3); }
+  .info-box.note strong { color: var(--accent); }
+
+  /* CHEAT SHEET */
+  .cheat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .cheat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  .cheat-header {
+    padding: 0.75rem 1.2rem;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.88rem; border-bottom: 1px solid var(--border);
+  }
+  .cheat-body { padding: 1rem 1.2rem; }
+  .cheat-item {
+    display: flex; gap: 0.75rem; margin-bottom: 0.6rem;
+    align-items: flex-start;
+  }
+  .cheat-item:last-child { margin-bottom: 0; }
+  .cheat-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    padding: 0.2rem 0.5rem; border-radius: 4px;
+    white-space: nowrap; flex-shrink: 0;
+    border: 1px solid rgba(0,212,255,0.15);
+  }
+  .cheat-desc { font-size: 0.8rem; color: var(--text2); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    text-align: center; padding: 2rem;
+    color: var(--text3); font-size: 0.82rem;
+  }
+  footer span { color: var(--accent); }
+
+  /* PRINT STYLES */
+  @media print {
+    nav, .nav-btn { display: none !important; }
+    body { background: #fff !important; color: #000 !important; font-size: 12px; }
+    .hero { background: #f8f9fa !important; padding: 2rem !important; }
+    .hero h1 { -webkit-text-fill-color: #000 !important; font-size: 2rem !important; }
+    .hero p, .section-sub { color: #555 !important; }
+    .qa-card, .cheat-card, .diagram-box { background: #fff !important; border: 1px solid #ddd !important; break-inside: avoid; }
+    .code-block { background: #f5f5f5 !important; border: 1px solid #ddd !important; }
+    .code-content { color: #333 !important; }
+    .kw { color: #7c3aed !important; } .fn { color: #1d4ed8 !important; }
+    .str { color: #059669 !important; } .cmt { color: #888 !important; }
+    .dom-node.real { background: #f3f0ff !important; color: #7c3aed !important; }
+    .dom-node.virtual { background: #e0f7fa !important; color: #0088aa !important; }
+    .dom-node.highlight { background: #fff8e1 !important; color: #d97706 !important; }
+    .q-text { color: #000 !important; }
+    .qa-body p { color: #444 !important; }
+    .section-title { color: #000 !important; }
+    .stat-num { color: #0088aa !important; }
+    .qa-toggle { display: none; }
+    .qa-body { display: block !important; }
+    .lc-step.active { background: #e0f7fa !important; color: #0088aa !important; }
+    .hook-card { background: #f8f9fa !important; }
+    .cmp-table th { background: #e0f7fa !important; color: #0088aa !important; }
+    footer { background: #fff !important; color: #888 !important; }
+    .section { padding: 2rem 0; }
+    @page { margin: 1.5cm; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .qa-card { animation: fadeUp 0.4s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">React<span>.js</span> Interview</div>
+  <div class="nav-links">
+    <a href="#basics">Basics</a>
+    <a href="#vdom">Virtual DOM</a>
+    <a href="#components">Components</a>
+    <a href="#hooks">Hooks</a>
+    <a href="#lifecycle">Lifecycle</a>
+    <a href="#state">State & Props</a>
+    <a href="#performance">Performance</a>
+    <a href="#routing">Routing</a>
+    <a href="#advanced">Advanced</a>
+    <a href="#cheatsheet">Cheat Sheet</a>
+  </div>
+  <button class="nav-btn" onclick="window.print()">⬇ Print / PDF</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚀 Updated for 2025 · Sources: InterviewBit · GreatFrontEnd · GeeksforGeeks</div>
+  <h1>React.js Interview<br>Mastery Guide</h1>
+  <p>Top most-asked React questions from real interviews — with visual diagrams, code examples & clear answers.</p>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Questions</span></div>
+    <div class="stat"><span class="stat-num">10</span><span class="stat-label">Topics</span></div>
+    <div class="stat"><span class="stat-num">20+</span><span class="stat-num" style="font-size:1.2rem">Visual Aids</span></div>
+    <div class="stat"><span class="stat-num">2025</span><span class="stat-label">Up to Date</span></div>
+  </div>
+</div>
+
+<!-- SECTION 1: BASICS -->
+<div class="container">
+<section class="section" id="basics">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(0,212,255,0.1)">⚛️</div>
+    React Fundamentals
+  </div>
+  <p class="section-sub">Core concepts every React developer must know cold.</p>
+  <div class="cat-bar">
+    <span class="cat-tag cat-cyan">JSX</span>
+    <span class="cat-tag cat-cyan">Virtual DOM</span>
+    <span class="cat-tag cat-cyan">Components</span>
+    <span class="cat-tag cat-cyan">Props</span>
+  </div>
+
+  <div class="qa-list">
+
+    <!-- Q1 -->
+    <div class="qa-card open">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q01</span>
+        <span class="q-text">What is React? Why use it?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>React is a <strong>JavaScript library</strong> created by Facebook for building fast, interactive user interfaces — primarily for SPAs (Single Page Applications). It solves the problem of keeping UI consistent as data changes, using a declarative, component-based approach.</p>
+        <div class="diagram-box">
+          <div class="diagram-title">Why React?</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;">
+            <div style="background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.2);border-radius:8px;padding:0.75rem;text-align:center">
+              <div style="font-size:1.5rem;margin-bottom:0.25rem">🧩</div>
+              <div style="font-weight:700;font-size:0.82rem;color:var(--accent)">Component-Based</div>
+              <div style="font-size:0.75rem;color:var(--text3);margin-top:0.25rem">Reusable UI pieces</div>
+            </div>
+            <div style="background:rgba(124,58,237,0.07);border:1px solid rgba(124,58,237,0.2);border-radius:8px;padding:0.75rem;text-align:center">
+              <div style="font-size:1.5rem;margin-bottom:0.25rem">⚡</div>
+              <div style="font-weight:700;font-size:0.82rem;color:#a78bfa">Virtual DOM</div>
+              <div style="font-size:0.75rem;color:var(--text3);margin-top:0.25rem">Efficient updates</div>
+            </div>
+            <div style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:0.75rem;text-align:center">
+              <div style="font-size:1.5rem;margin-bottom:0.25rem">↘️</div>
+              <div style="font-weight:700;font-size:0.82rem;color:var(--accent4)">One-way Data Flow</div>
+              <div style="font-size:0.75rem;color:var(--text3);margin-top:0.25rem">Predictable state</div>
+            </div>
+            <div style="background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);border-radius:8px;padding:0.75rem;text-align:center">
+              <div style="font-size:1.5rem;margin-bottom:0.25rem">📦</div>
+              <div style="font-weight:700;font-size:0.82rem;color:var(--accent3)">Huge Ecosystem</div>
+              <div style="font-size:0.75rem;color:var(--text3);margin-top:0.25rem">Next.js, Redux…</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-box note"><strong>💡 Key Point</strong>React is a <em>library</em> (handles UI only), not a full framework like Angular. Teams add their own routing (React Router), state (Redux/Zustand) etc.</div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q02</span>
+        <span class="q-text">What is JSX? How does it work under the hood?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><strong>JSX (JavaScript XML)</strong> is a syntax extension that lets you write HTML-like code inside JavaScript. Browsers can't understand it directly — tools like <strong>Babel</strong> transpile it into <code style="color:var(--accent);font-family:monospace">React.createElement()</code> calls.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">JSX → Compiled JS</div></div>
+          <div class="code-content"><span class="cmt">// What you write (JSX):</span>
+<span class="kw">const</span> element = <span class="tag">&lt;h1</span> <span class="attr">className</span>=<span class="str">"title"</span><span class="tag">&gt;</span>Hello<span class="tag">&lt;/h1&gt;</span>;
+
+<span class="cmt">// What Babel compiles it to:</span>
+<span class="kw">const</span> element = React.<span class="fn">createElement</span>(
+  <span class="str">'h1'</span>,
+  { className: <span class="str">'title'</span> },
+  <span class="str">'Hello'</span>
+);</div>
+        </div>
+        <div class="info-box tip"><strong>✅ Interview Tip</strong>JSX is not HTML — <code style="font-family:monospace">className</code> instead of <code style="font-family:monospace">class</code>, <code style="font-family:monospace">htmlFor</code> instead of <code style="font-family:monospace">for</code>, all tags must be closed.</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qa-card" id="vdom">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q03</span>
+        <span class="q-text">What is the Virtual DOM? How does reconciliation work?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>The <strong>Virtual DOM</strong> is a lightweight in-memory copy of the real DOM. When state changes, React re-renders into a new Virtual DOM, <strong>diffs</strong> it against the previous one (reconciliation), and then batches only the necessary real DOM updates.</p>
+        <div class="diagram-box">
+          <div class="diagram-title">Virtual DOM Reconciliation Flow</div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem">
+            <!-- Step flow -->
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+              <div style="background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.3);border-radius:8px;padding:0.5rem 1rem;font-size:0.8rem;font-weight:600;color:#a78bfa;font-family:'JetBrains Mono',monospace">State Change</div>
+              <div style="color:var(--accent3);font-size:1.2rem">→</div>
+              <div style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);border-radius:8px;padding:0.5rem 1rem;font-size:0.8rem;font-weight:600;color:var(--accent);font-family:'JetBrains Mono',monospace">New vDOM Tree</div>
+              <div style="color:var(--accent3);font-size:1.2rem">→</div>
+              <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:0.5rem 1rem;font-size:0.8rem;font-weight:600;color:var(--accent3);font-family:'JetBrains Mono',monospace">Diffing (O(n))</div>
+              <div style="color:var(--accent3);font-size:1.2rem">→</div>
+              <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:0.5rem 1rem;font-size:0.8rem;font-weight:600;color:var(--accent4);font-family:'JetBrains Mono',monospace">Patch Real DOM</div>
+            </div>
+            <!-- Visual tree -->
+            <div class="vdom-grid" style="margin-top:1rem">
+              <div>
+                <div class="dom-label l">Previous vDOM</div>
+                <div class="dom-tree">
+                  <div class="dom-node real">div</div>
+                  <div class="tree-line"></div>
+                  <div style="display:flex;gap:20px">
+                    <div class="dom-node real">h1</div>
+                    <div class="dom-node real">p · "Hello"</div>
+                  </div>
+                </div>
+              </div>
+              <div class="dom-arrow">
+                <span>⚡ Diff</span>
+                <span style="font-size:0.65rem;color:var(--accent3);margin-top:4px">only changed<br>nodes update</span>
+              </div>
+              <div>
+                <div class="dom-label r">New vDOM</div>
+                <div class="dom-tree">
+                  <div class="dom-node virtual">div</div>
+                  <div class="tree-line"></div>
+                  <div style="display:flex;gap:20px">
+                    <div class="dom-node virtual">h1</div>
+                    <div class="dom-node highlight changed">p · "World" ✦</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:center;font-size:0.75rem;color:var(--text3);margin-top:0.5rem">✦ Only the changed &lt;p&gt; node is updated in the real DOM</div>
+          </div>
+        </div>
+        <div class="info-box warn"><strong>⚠️ Common Mistake</strong>React doesn't update the entire DOM — it applies the <em>minimum</em> set of changes. Two VDOMs are kept: one for current state, one for previous state.</div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qa-card" id="components">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q04</span>
+        <span class="q-text">Functional vs Class Components — differences?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>Both are ways to define reusable UI. Functional components (with Hooks) are now the <strong>preferred modern approach</strong>.</p>
+        <div class="diagram-box">
+          <table class="cmp-table">
+            <tr><th>Feature</th><th>Functional Component</th><th>Class Component</th></tr>
+            <tr><td>Syntax</td><td><code style="color:var(--accent);font-family:monospace">function</code> or arrow fn</td><td><code style="color:#a78bfa;font-family:monospace">extends React.Component</code></td></tr>
+            <tr><td>State</td><td><code style="color:var(--accent);font-family:monospace">useState()</code></td><td><code style="color:#a78bfa;font-family:monospace">this.state</code></td></tr>
+            <tr><td>Lifecycle</td><td><code style="color:var(--accent);font-family:monospace">useEffect()</code></td><td>Lifecycle methods</td></tr>
+            <tr><td><code style="font-family:monospace">this</code> keyword</td><td>❌ Not needed</td><td>✅ Required</td></tr>
+            <tr><td>Hooks</td><td>✅ Supported</td><td>❌ Not supported</td></tr>
+            <tr><td>Modern preference</td><td><span class="badge badge-c">✅ YES</span></td><td><span class="badge badge-p">Legacy</span></td></tr>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Functional (Modern)</div></div>
+          <div class="code-content"><span class="kw">function</span> <span class="fn">Greeting</span>({ name }) {
+  <span class="kw">return</span> <span class="tag">&lt;h1&gt;</span>Hello, {name}!<span class="tag">&lt;/h1&gt;</span>;
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q05</span>
+        <span class="q-text">What are Props? What is Props Drilling?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><strong>Props</strong> (properties) are read-only data passed from parent to child components. They enable one-way data flow. <strong>Props Drilling</strong> is when props are passed through many intermediate components that don't need them.</p>
+        <div class="diagram-box">
+          <div class="diagram-title">Props Drilling Problem → Solution</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+            <div>
+              <div style="color:var(--accent5);font-size:0.75rem;font-weight:700;margin-bottom:0.75rem;text-transform:uppercase">❌ Prop Drilling</div>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+                <div style="background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:6px;padding:0.35rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent5)">App (has user)</div>
+                <div style="margin-left:1rem;height:12px;border-left:2px dashed rgba(244,63,94,0.3)"></div>
+                <div style="margin-left:1rem;background:rgba(244,63,94,0.07);border:1px solid rgba(244,63,94,0.2);border-radius:6px;padding:0.35rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text3)">Layout (passes user)</div>
+                <div style="margin-left:2rem;height:12px;border-left:2px dashed rgba(244,63,94,0.3)"></div>
+                <div style="margin-left:2rem;background:rgba(244,63,94,0.07);border:1px solid rgba(244,63,94,0.2);border-radius:6px;padding:0.35rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text3)">Sidebar (passes user)</div>
+                <div style="margin-left:3rem;height:12px;border-left:2px dashed rgba(244,63,94,0.3)"></div>
+                <div style="margin-left:3rem;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:6px;padding:0.35rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent5)">Profile (needs user)</div>
+              </div>
+            </div>
+            <div>
+              <div style="color:var(--accent4);font-size:0.75rem;font-weight:700;margin-bottom:0.75rem;text-transform:uppercase">✅ Context API</div>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+                <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.35rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent4)">UserContext.Provider</div>
+                <div style="margin-left:1rem;height:12px;border-left:2px solid rgba(16,185,129,0.3)"></div>
+                <div style="margin-left:1rem;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.1);border-radius:6px;padding:0.35rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text3)">Layout</div>
+                <div style="margin-left:2rem;height:12px;border-left:2px solid rgba(16,185,129,0.3)"></div>
+                <div style="margin-left:2rem;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.1);border-radius:6px;padding:0.35rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text3)">Sidebar</div>
+                <div style="margin-left:3rem;height:12px;border-left:2px solid rgba(16,185,129,0.3)"></div>
+                <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.35rem 0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent4);margin-left:3rem">Profile (useContext ✓)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 2: HOOKS -->
+<section class="section" id="hooks">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(124,58,237,0.1)">🪝</div>
+    React Hooks
+  </div>
+  <p class="section-sub">Most asked topic in modern React interviews — hooks changed everything.</p>
+  <div class="cat-bar">
+    <span class="cat-tag cat-purple">useState</span>
+    <span class="cat-tag cat-purple">useEffect</span>
+    <span class="cat-tag cat-purple">useCallback</span>
+    <span class="cat-tag cat-purple">useMemo</span>
+    <span class="cat-tag cat-purple">useRef</span>
+    <span class="cat-tag cat-purple">useContext</span>
+    <span class="cat-tag cat-purple">useReducer</span>
+  </div>
+
+  <!-- Hooks Overview Visual -->
+  <div class="diagram-box" style="margin-bottom:2rem">
+    <div class="diagram-title">All Built-in React Hooks at a Glance</div>
+    <div class="hooks-grid">
+      <div class="hook-card"><div class="hook-name">useState</div><div class="hook-desc">Add local state to functional components. Returns [value, setter].</div></div>
+      <div class="hook-card"><div class="hook-name" style="color:#a78bfa">useEffect</div><div class="hook-desc">Run side effects (fetch, subscriptions) after render. Replaces lifecycle methods.</div></div>
+      <div class="hook-card"><div class="hook-name" style="color:var(--accent4)">useContext</div><div class="hook-desc">Consume a React Context value without prop drilling.</div></div>
+      <div class="hook-card"><div class="hook-name" style="color:var(--accent3)">useReducer</div><div class="hook-desc">Manage complex state logic with a reducer (like Redux mini).</div></div>
+      <div class="hook-card"><div class="hook-name" style="color:var(--accent5)">useCallback</div><div class="hook-desc">Memoize a function so its reference stays stable between renders.</div></div>
+      <div class="hook-card"><div class="hook-name" style="color:#f97316">useMemo</div><div class="hook-desc">Memoize an expensive computed value. Only recomputes on dep change.</div></div>
+      <div class="hook-card"><div class="hook-name" style="color:#22d3ee">useRef</div><div class="hook-desc">Mutable ref that persists across renders. No re-render on change.</div></div>
+      <div class="hook-card"><div class="hook-name" style="color:#e879f9">useLayoutEffect</div><div class="hook-desc">Like useEffect but fires synchronously after DOM mutations.</div></div>
+    </div>
+  </div>
+
+  <div class="qa-list">
+
+    <!-- Q6 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num purple">Q06</span>
+        <span class="q-text">Explain useState — how does it trigger re-renders?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><code style="color:#a78bfa;font-family:monospace">useState</code> returns a state value and a setter function. When the setter is called, React schedules a re-render of that component with the new value.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">useState Example</div></div>
+          <div class="code-content"><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">Counter</span>() {
+  <span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>);
+
+  <span class="cmt">// ✅ Functional update (safe for async updates)</span>
+  <span class="kw">const</span> <span class="fn">increment</span> = () => <span class="fn">setCount</span>(prev => prev + <span class="num">1</span>);
+
+  <span class="kw">return</span> <span class="tag">&lt;button</span> <span class="attr">onClick</span>={increment}<span class="tag">&gt;</span>Count: {count}<span class="tag">&lt;/button&gt;</span>;
+}</div>
+        </div>
+        <div class="info-box tip"><strong>💡 Pro Tip</strong>Always use the <strong>functional update form</strong> <code style="font-family:monospace">setState(prev => prev + 1)</code> when new state depends on old state — it's safe in async contexts.</div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num purple">Q07</span>
+        <span class="q-text">How does useEffect work? What are cleanup functions?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><code style="color:#a78bfa;font-family:monospace">useEffect</code> runs after the render is committed to the DOM. The <strong>dependency array</strong> controls when it re-runs. Returning a function from useEffect serves as a <strong>cleanup</strong> (runs before next effect or on unmount).</p>
+        <div class="diagram-box">
+          <div class="diagram-title">useEffect Dependency Array Behavior</div>
+          <table class="cmp-table">
+            <tr><th>Dependency Array</th><th>When Effect Runs</th><th>Equivalent to</th></tr>
+            <tr><td><code style="font-family:monospace;color:var(--accent)">No array</code></td><td>After <em>every</em> render</td><td>componentDidUpdate always</td></tr>
+            <tr><td><code style="font-family:monospace;color:var(--accent)">[]</code> empty</td><td>Only once, on mount</td><td>componentDidMount</td></tr>
+            <tr><td><code style="font-family:monospace;color:var(--accent)">[dep1, dep2]</code></td><td>When dep1 or dep2 changes</td><td>componentDidUpdate (specific)</td></tr>
+            <tr><td>Return function</td><td>Cleanup on unmount/re-run</td><td>componentWillUnmount</td></tr>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">useEffect with Cleanup</div></div>
+          <div class="code-content"><span class="fn">useEffect</span>(() => {
+  <span class="kw">const</span> id = <span class="fn">setInterval</span>(() => <span class="fn">tick</span>(), <span class="num">1000</span>);
+
+  <span class="cmt">// Cleanup: clears interval when component unmounts</span>
+  <span class="kw">return</span> () => <span class="fn">clearInterval</span>(id);
+}, []); <span class="cmt">// [] = run once on mount</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num purple">Q08</span>
+        <span class="q-text">useMemo vs useCallback — what's the difference?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>Both are for memoization/performance, but they cache different things:</p>
+        <div class="diagram-box">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:#f97316;font-weight:700;margin-bottom:0.75rem">useMemo</div>
+              <div style="font-size:0.82rem;color:var(--text2);margin-bottom:0.75rem">Memoizes the <strong style="color:var(--text)">return value</strong> of a function</div>
+              <div style="background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);border-radius:8px;padding:0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem">
+                <div style="color:#f97316">useMemo(</div>
+                <div style="color:var(--text2);padding-left:1rem">() => <span style="color:#f97316">computeValue</span>(a,b),</div>
+                <div style="color:var(--text2);padding-left:1rem">[a, b]</div>
+                <div style="color:#f97316">)</div>
+                <div style="color:var(--text3);margin-top:0.5rem;font-size:0.7rem">→ returns cached VALUE</div>
+              </div>
+              <div style="margin-top:0.75rem;font-size:0.8rem;color:var(--text3)">Use when: expensive computation (filtering large arrays, heavy math)</div>
+            </div>
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:var(--accent5);font-weight:700;margin-bottom:0.75rem">useCallback</div>
+              <div style="font-size:0.82rem;color:var(--text2);margin-bottom:0.75rem">Memoizes the <strong style="color:var(--text)">function itself</strong></div>
+              <div style="background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.2);border-radius:8px;padding:0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.75rem">
+                <div style="color:var(--accent5)">useCallback(</div>
+                <div style="color:var(--text2);padding-left:1rem">() => <span style="color:var(--accent5)">handleClick</span>(id),</div>
+                <div style="color:var(--text2);padding-left:1rem">[id]</div>
+                <div style="color:var(--accent5)">)</div>
+                <div style="color:var(--text3);margin-top:0.5rem;font-size:0.7rem">→ returns cached FUNCTION</div>
+              </div>
+              <div style="margin-top:0.75rem;font-size:0.8rem;color:var(--text3)">Use when: passing callback to React.memo'd child</div>
+            </div>
+          </div>
+          <div style="margin-top:1rem;padding:0.75rem;background:rgba(255,255,255,0.03);border-radius:8px;font-size:0.8rem;color:var(--text2)">
+            <strong style="color:var(--text)">Memory trick:</strong> <code style="font-family:monospace;color:#f97316">useMemo</code> = caches a <em>value</em> (result of fn) | <code style="font-family:monospace;color:var(--accent5)">useCallback</code> = caches a <em>function</em> reference
+          </div>
+        </div>
+        <div class="info-box warn"><strong>⚠️ Don't Over-Optimize</strong>Only use these when there's a <em>real</em> performance problem. Premature memoization adds complexity without benefit. In React 19+, the React Compiler handles this automatically.</div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num purple">Q09</span>
+        <span class="q-text">What is useRef? How is it different from useState?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><code style="color:#22d3ee;font-family:monospace">useRef</code> creates a mutable object <code style="font-family:monospace;color:var(--text2)">{current: value}</code> that persists across renders. Key difference: <strong>updating a ref does NOT trigger a re-render</strong>.</p>
+        <div class="diagram-box">
+          <table class="cmp-table">
+            <tr><th>Feature</th><th>useState</th><th>useRef</th></tr>
+            <tr><td>Triggers re-render</td><td>✅ Yes</td><td>❌ No</td></tr>
+            <tr><td>Persists across renders</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+            <tr><td>DOM access</td><td>❌ No</td><td>✅ Yes (ref.current)</td></tr>
+            <tr><td>Use case</td><td>UI state</td><td>DOM refs, timers, prev values</td></tr>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">useRef for DOM access</div></div>
+          <div class="code-content"><span class="kw">function</span> <span class="fn">FocusInput</span>() {
+  <span class="kw">const</span> inputRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+
+  <span class="kw">const</span> <span class="fn">handleFocus</span> = () => {
+    inputRef.current.<span class="fn">focus</span>(); <span class="cmt">// Direct DOM access</span>
+  };
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;&gt;</span>
+      <span class="tag">&lt;input</span> <span class="attr">ref</span>={inputRef} <span class="attr">type</span>=<span class="str">"text"</span> <span class="tag">/&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">onClick</span>={handleFocus}<span class="tag">&gt;</span>Focus<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/&gt;</span>
+  );
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num purple">Q10</span>
+        <span class="q-text">What are the Rules of Hooks?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>React enforces two strict rules to ensure hooks work correctly:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0">
+          <div style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:1rem">
+            <div style="font-weight:700;color:var(--accent4);margin-bottom:0.5rem;font-size:0.85rem">Rule 1: Top Level Only</div>
+            <div style="font-size:0.82rem;color:var(--text2)">Only call Hooks at the top level. <strong style="color:var(--text)">Never inside loops, conditions, or nested functions.</strong></div>
+          </div>
+          <div style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:1rem">
+            <div style="font-weight:700;color:var(--accent4);margin-bottom:0.5rem;font-size:0.85rem">Rule 2: React Functions Only</div>
+            <div style="font-size:0.82rem;color:var(--text2)">Only call Hooks from <strong style="color:var(--text)">React function components</strong> or <strong style="color:var(--text)">custom Hooks</strong>. Not regular JS functions.</div>
+          </div>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Rules of Hooks</div></div>
+          <div class="code-content"><span class="cmt">// ❌ WRONG — Hook inside condition</span>
+<span class="kw">if</span> (condition) {
+  <span class="kw">const</span> [val, setVal] = <span class="fn">useState</span>(<span class="num">0</span>); <span class="cmt">// Breaks hook order!</span>
+}
+
+<span class="cmt">// ✅ CORRECT — Always at top level</span>
+<span class="kw">const</span> [val, setVal] = <span class="fn">useState</span>(<span class="num">0</span>);
+<span class="kw">if</span> (condition) { <span class="cmt">/* use val here */</span> }</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q11: Custom Hooks -->
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num purple">Q11</span>
+        <span class="q-text">What are Custom Hooks? When should you create one?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>A <strong>Custom Hook</strong> is a JavaScript function whose name starts with <code style="font-family:monospace;color:#a78bfa">use</code> that can call other hooks. They let you extract and reuse stateful logic across components.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Custom Hook — useFetch</div></div>
+          <div class="code-content"><span class="kw">function</span> <span class="fn">useFetch</span>(url) {
+  <span class="kw">const</span> [data, setData] = <span class="fn">useState</span>(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError] = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+  <span class="fn">useEffect</span>(<span class="kw">async</span> () => {
+    <span class="kw">try</span> {
+      <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(url);
+      <span class="fn">setData</span>(<span class="kw">await</span> res.<span class="fn">json</span>());
+    } <span class="kw">catch</span>(e) { <span class="fn">setError</span>(e); }
+    <span class="kw">finally</span> { <span class="fn">setLoading</span>(<span class="kw">false</span>); }
+  }, [url]);
+
+  <span class="kw">return</span> { data, loading, error };
+}
+
+<span class="cmt">// Usage in any component:</span>
+<span class="kw">const</span> { data, loading } = <span class="fn">useFetch</span>(<span class="str">'/api/users'</span>);</div>
+        </div>
+        <div class="info-box tip"><strong>💡 Create a Custom Hook when:</strong>You have the same stateful logic (fetch + loading + error) repeated in 2+ components. Extract it into a custom hook.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 3: LIFECYCLE -->
+<section class="section" id="lifecycle">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(16,185,129,0.1)">🔄</div>
+    Component Lifecycle
+  </div>
+  <p class="section-sub">Mounting, updating and unmounting — in both class and functional components.</p>
+
+  <div class="diagram-box" style="margin-bottom:2rem">
+    <div class="diagram-title">React Component Lifecycle — Class vs Hooks</div>
+    <div class="lifecycle-flow">
+      <div class="lc-phase">
+        <div class="lc-label mount">MOUNT</div>
+        <div class="lc-steps">
+          <div class="lc-step">constructor()</div>
+          <span class="lc-arrow">→</span>
+          <div class="lc-step active">render()</div>
+          <span class="lc-arrow">→</span>
+          <div class="lc-step active">componentDidMount</div>
+          <span class="lc-arrow">≈</span>
+          <div class="lc-step active" style="background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.4);color:var(--accent4)">useEffect(fn, [])</div>
+        </div>
+      </div>
+      <div class="lc-phase">
+        <div class="lc-label update">UPDATE</div>
+        <div class="lc-steps">
+          <div class="lc-step">setState / props</div>
+          <span class="lc-arrow">→</span>
+          <div class="lc-step active">render()</div>
+          <span class="lc-arrow">→</span>
+          <div class="lc-step active">componentDidUpdate</div>
+          <span class="lc-arrow">≈</span>
+          <div class="lc-step active" style="background:rgba(0,212,255,0.15);border-color:rgba(0,212,255,0.4);color:var(--accent)">useEffect(fn, [dep])</div>
+        </div>
+      </div>
+      <div class="lc-phase">
+        <div class="lc-label unmount">UNMOUNT</div>
+        <div class="lc-steps">
+          <div class="lc-step active">componentWillUnmount</div>
+          <span class="lc-arrow">≈</span>
+          <div class="lc-step active" style="background:rgba(244,63,94,0.15);border-color:rgba(244,63,94,0.4);color:var(--accent5)">useEffect(() => { return cleanup; }, [])</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-list">
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num green">Q12</span>
+        <span class="q-text">What is the React component lifecycle?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>Every React component has a lifecycle with three main phases: <strong>Mounting</strong> (component is created), <strong>Updating</strong> (state/props change), and <strong>Unmounting</strong> (component is destroyed). In modern React, <code style="font-family:monospace;color:var(--accent4)">useEffect</code> replaces all three class-based lifecycle methods.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Functional Lifecycle with useEffect</div></div>
+          <div class="code-content"><span class="fn">useEffect</span>(() => {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">'Mounted (componentDidMount)'</span>);
+
+  <span class="kw">return</span> () => {
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">'Unmounted (componentWillUnmount)'</span>);
+  };
+}, []); <span class="cmt">// [] = once on mount</span>
+
+<span class="fn">useEffect</span>(() => {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">'Updated when "count" changed'</span>);
+}, [count]); <span class="cmt">// runs on count change</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num green">Q13</span>
+        <span class="q-text">useEffect vs useLayoutEffect — when to use each?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <div class="diagram-box">
+          <div class="diagram-title">Timing Difference</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
+            <div style="background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);border-radius:6px;padding:0.4rem 0.8rem;font-size:0.78rem;font-family:'JetBrains Mono',monospace;color:#a78bfa">render()</div>
+            <div style="color:var(--accent3)">→</div>
+            <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:6px;padding:0.4rem 0.8rem;font-size:0.78rem;font-family:'JetBrains Mono',monospace;color:var(--accent3)">DOM updated</div>
+            <div style="color:var(--accent3)">→</div>
+            <div style="background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:6px;padding:0.4rem 0.8rem;font-size:0.78rem;font-family:'JetBrains Mono',monospace;color:var(--accent5)">useLayoutEffect</div>
+            <div style="color:var(--accent3)">→</div>
+            <div style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);border-radius:6px;padding:0.4rem 0.8rem;font-size:0.78rem;font-family:'JetBrains Mono',monospace;color:var(--accent)">Browser paints</div>
+            <div style="color:var(--accent3)">→</div>
+            <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.4rem 0.8rem;font-size:0.78rem;font-family:'JetBrains Mono',monospace;color:var(--accent4)">useEffect</div>
+          </div>
+          <table class="cmp-table">
+            <tr><th></th><th>useEffect</th><th>useLayoutEffect</th></tr>
+            <tr><td>Runs when</td><td>After browser paint (async)</td><td>After DOM update, before paint (sync)</td></tr>
+            <tr><td>Blocks paint?</td><td>❌ No</td><td>✅ Yes</td></tr>
+            <tr><td>Use for</td><td>Data fetching, subscriptions</td><td>DOM measurements, animations</td></tr>
+            <tr><td>Preferred</td><td><span class="badge badge-c">90% of cases</span></td><td><span class="badge badge-a">Special cases</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 4: STATE & PROPS -->
+<section class="section" id="state">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(245,158,11,0.1)">📦</div>
+    State Management & Props
+  </div>
+  <p class="section-sub">Understanding state flow is critical for React interviews.</p>
+
+  <div class="qa-list">
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num amber">Q14</span>
+        <span class="q-text">What is State Lifting? When and how to do it?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><strong>Lifting state up</strong> means moving shared state to the closest common ancestor component, then passing it down as props. This ensures siblings share the same data source.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">State Lifting Pattern</div></div>
+          <div class="code-content"><span class="cmt">// Parent holds the shared state</span>
+<span class="kw">function</span> <span class="fn">Parent</span>() {
+  <span class="kw">const</span> [value, setValue] = <span class="fn">useState</span>(<span class="str">''</span>);
+  <span class="kw">return</span> (
+    <span class="tag">&lt;&gt;</span>
+      <span class="tag">&lt;InputChild</span> <span class="attr">value</span>={value} <span class="attr">onChange</span>={setValue} <span class="tag">/&gt;</span>
+      <span class="tag">&lt;DisplayChild</span> <span class="attr">value</span>={value} <span class="tag">/&gt;</span>
+    <span class="tag">&lt;/&gt;</span>
+  );
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num amber">Q15</span>
+        <span class="q-text">Controlled vs Uncontrolled Components?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <div class="diagram-box">
+          <table class="cmp-table">
+            <tr><th>Feature</th><th>Controlled</th><th>Uncontrolled</th></tr>
+            <tr><td>Data stored in</td><td>React state</td><td>DOM (ref)</td></tr>
+            <tr><td>Source of truth</td><td>React (useState)</td><td>DOM element</td></tr>
+            <tr><td>Access data via</td><td>state variable</td><td>ref.current.value</td></tr>
+            <tr><td>Validation</td><td>✅ Easy (on change)</td><td>⚠️ On submit only</td></tr>
+            <tr><td>Preferred for</td><td>Most forms</td><td>File inputs, 3rd-party</td></tr>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Controlled vs Uncontrolled</div></div>
+          <div class="code-content"><span class="cmt">// ✅ Controlled — React is source of truth</span>
+<span class="kw">const</span> [name, setName] = <span class="fn">useState</span>(<span class="str">''</span>);
+<span class="tag">&lt;input</span> <span class="attr">value</span>={name} <span class="attr">onChange</span>={e => <span class="fn">setName</span>(e.target.value)} <span class="tag">/&gt;</span>
+
+<span class="cmt">// Uncontrolled — DOM is source of truth</span>
+<span class="kw">const</span> inputRef = <span class="fn">useRef</span>(<span class="kw">null</span>);
+<span class="tag">&lt;input</span> <span class="attr">ref</span>={inputRef} <span class="tag">/&gt;</span>
+<span class="cmt">// Access: inputRef.current.value</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num amber">Q16</span>
+        <span class="q-text">What is Context API? How does it work?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>Context API allows you to share data globally across the component tree without prop drilling. It has three parts: <strong>createContext</strong>, <strong>Provider</strong>, and <strong>useContext</strong>.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Context API Pattern</div></div>
+          <div class="code-content"><span class="cmt">// 1. Create context</span>
+<span class="kw">const</span> ThemeContext = React.<span class="fn">createContext</span>(<span class="str">'light'</span>);
+
+<span class="cmt">// 2. Provide value at top level</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;ThemeContext.Provider</span> <span class="attr">value</span>=<span class="str">"dark"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;Page /&gt;</span>
+    <span class="tag">&lt;/ThemeContext.Provider&gt;</span>
+  );
+}
+
+<span class="cmt">// 3. Consume anywhere in tree</span>
+<span class="kw">function</span> <span class="fn">Button</span>() {
+  <span class="kw">const</span> theme = <span class="fn">useContext</span>(ThemeContext);
+  <span class="kw">return</span> <span class="tag">&lt;button</span> <span class="attr">className</span>={theme}<span class="tag">&gt;</span>Click<span class="tag">&lt;/button&gt;</span>;
+}</div>
+        </div>
+        <div class="info-box warn"><strong>⚠️ Performance Note</strong>All consumers re-render when Context value changes. For performance-sensitive apps, split contexts or use memoization.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num amber">Q17</span>
+        <span class="q-text">useState vs useReducer — when to use which?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><code style="font-family:monospace;color:var(--accent)">useState</code> is great for simple, independent state values. <code style="font-family:monospace;color:#a78bfa">useReducer</code> shines when state logic is complex or has multiple interdependent sub-values.</p>
+        <div class="diagram-box">
+          <table class="cmp-table">
+            <tr><th>Scenario</th><th>Best Choice</th></tr>
+            <tr><td>Simple toggle / counter / text</td><td><span class="badge badge-c">useState</span></td></tr>
+            <tr><td>Multiple related state values</td><td><span class="badge badge-p">useReducer</span></td></tr>
+            <tr><td>Next state depends on previous</td><td><span class="badge badge-p">useReducer</span></td></tr>
+            <tr><td>Complex business logic / events</td><td><span class="badge badge-p">useReducer</span></td></tr>
+            <tr><td>Shareable reducer with Context</td><td><span class="badge badge-p">useReducer</span></td></tr>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">useReducer Pattern</div></div>
+          <div class="code-content"><span class="kw">const</span> <span class="fn">reducer</span> = (state, action) => {
+  <span class="kw">switch</span>(action.type) {
+    <span class="kw">case</span> <span class="str">'INCREMENT'</span>: <span class="kw">return</span> { count: state.count + <span class="num">1</span> };
+    <span class="kw">case</span> <span class="str">'DECREMENT'</span>: <span class="kw">return</span> { count: state.count - <span class="num">1</span> };
+    <span class="kw">default</span>: <span class="kw">return</span> state;
+  }
+};
+
+<span class="kw">const</span> [state, dispatch] = <span class="fn">useReducer</span>(reducer, { count: <span class="num">0</span> });
+<span class="fn">dispatch</span>({ type: <span class="str">'INCREMENT'</span> });</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 5: PERFORMANCE -->
+<section class="section" id="performance">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(16,185,129,0.1)">⚡</div>
+    Performance Optimization
+  </div>
+  <p class="section-sub">Show interviewers you know how to build fast React apps.</p>
+
+  <div class="qa-list">
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num green">Q18</span>
+        <span class="q-text">What is React.memo? How does it help performance?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><code style="font-family:monospace;color:var(--accent4)">React.memo</code> is a Higher-Order Component (HOC) that memoizes a functional component. It <strong>skips re-rendering</strong> if props haven't changed (shallow comparison).</p>
+        <div class="diagram-box">
+          <div class="diagram-title">React.memo vs useMemo vs useCallback</div>
+          <table class="cmp-table">
+            <tr><th>Tool</th><th>What it memoizes</th><th>How it works</th></tr>
+            <tr><td><code style="font-family:monospace;color:var(--accent4)">React.memo</code></td><td>Entire component</td><td>Skip re-render if props unchanged</td></tr>
+            <tr><td><code style="font-family:monospace;color:#f97316">useMemo</code></td><td>Computed value</td><td>Cache result of expensive function</td></tr>
+            <tr><td><code style="font-family:monospace;color:var(--accent5)">useCallback</code></td><td>Function reference</td><td>Same fn reference between renders</td></tr>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">React.memo</div></div>
+          <div class="code-content"><span class="cmt">// Without memo — re-renders every time parent does</span>
+<span class="kw">function</span> <span class="fn">Child</span>({ name }) {
+  <span class="kw">return</span> <span class="tag">&lt;div&gt;</span>{name}<span class="tag">&lt;/div&gt;</span>;
+}
+
+<span class="cmt">// With memo — only re-renders if 'name' prop changes</span>
+<span class="kw">const</span> Child = React.<span class="fn">memo</span>(<span class="kw">function</span> <span class="fn">Child</span>({ name }) {
+  <span class="kw">return</span> <span class="tag">&lt;div&gt;</span>{name}<span class="tag">&lt;/div&gt;</span>;
+});</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num green">Q19</span>
+        <span class="q-text">What is Code Splitting and Lazy Loading in React?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><strong>Code splitting</strong> breaks your JS bundle into smaller chunks loaded on demand. React's <code style="font-family:monospace;color:var(--accent4)">lazy()</code> + <code style="font-family:monospace;color:var(--accent4)">Suspense</code> make this easy — components only load when they're actually needed.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">React.lazy + Suspense</div></div>
+          <div class="code-content"><span class="kw">import</span> { lazy, Suspense } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="cmt">// Only loads when this component renders</span>
+<span class="kw">const</span> Dashboard = <span class="fn">lazy</span>(() => <span class="kw">import</span>(<span class="str">'./Dashboard'</span>));
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;Suspense</span> <span class="attr">fallback</span>={<span class="tag">&lt;div&gt;</span>Loading...<span class="tag">&lt;/div&gt;</span>}<span class="tag">&gt;</span>
+      <span class="tag">&lt;Dashboard /&gt;</span>
+    <span class="tag">&lt;/Suspense&gt;</span>
+  );
+}</div>
+        </div>
+        <div class="info-box tip"><strong>💡 Best For</strong>Route-level code splitting (each page is a separate chunk), heavy components (charts, editors), rarely-used modals/tabs.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num green">Q20</span>
+        <span class="q-text">What is Virtualization (windowing) in React lists?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><strong>List virtualization</strong> only renders the items currently visible in the viewport instead of all items. For 10,000 row lists, this is a massive performance win. Libraries: <strong>react-window</strong>, <strong>react-virtual</strong>.</p>
+        <div class="diagram-box">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+            <div>
+              <div style="color:var(--accent5);font-size:0.78rem;font-weight:700;margin-bottom:0.75rem">❌ Without Virtualization</div>
+              <div style="border:1px solid rgba(244,63,94,0.3);border-radius:8px;padding:0.75rem;height:140px;overflow:hidden;position:relative">
+                <div style="font-size:0.72rem;color:var(--text3);margin-bottom:0.5rem">DOM has ALL 10,000 nodes</div>
+                {[...Array(8)].map((_,i) => <div key={i} style={{background:'rgba(244,63,94,0.1)',borderRadius:'4px',padding:'0.2rem 0.5rem',marginBottom:'3px',fontSize:'0.7rem',color:'#f87171'}}>Row {i+1}</div>)}
+                <div style="position:absolute;bottom:8px;right:8px;font-size:0.65rem;color:var(--accent5)">10,000+ DOM nodes 😱</div>
+              </div>
+            </div>
+            <div>
+              <div style="color:var(--accent4);font-size:0.78rem;font-weight:700;margin-bottom:0.75rem">✅ With Virtualization</div>
+              <div style="border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:0.75rem;height:140px;overflow:hidden;position:relative">
+                <div style="font-size:0.72rem;color:var(--text3);margin-bottom:0.5rem">DOM has only ~10 visible nodes</div>
+                {[...Array(5)].map((_,i) => <div key={i} style={{background:'rgba(16,185,129,0.1)',borderRadius:'4px',padding:'0.2rem 0.5rem',marginBottom:'3px',fontSize:'0.7rem',color:'#34d399'}}>Row {i+1} (visible)</div>)}
+                <div style="position:absolute;bottom:8px;right:8px;font-size:0.65rem;color:var(--accent4)">~10 DOM nodes ✅</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 6: ROUTING -->
+<section class="section" id="routing">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(244,63,94,0.1)">🗺️</div>
+    React Router
+  </div>
+  <p class="section-sub">Client-side routing with React Router v6.</p>
+
+  <div class="qa-list">
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num rose">Q21</span>
+        <span class="q-text">How does React Router work? Key components?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>React Router enables <strong>client-side routing</strong> — navigating between pages without full page reloads. In v6, the key components are <code style="font-family:monospace;color:var(--accent5)">BrowserRouter</code>, <code style="font-family:monospace;color:var(--accent5)">Routes</code>, <code style="font-family:monospace;color:var(--accent5)">Route</code>, and <code style="font-family:monospace;color:var(--accent5)">Link</code>.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">React Router v6</div></div>
+          <div class="code-content"><span class="kw">import</span> { BrowserRouter, Routes, Route, Link } <span class="kw">from</span> <span class="str">'react-router-dom'</span>;
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;BrowserRouter&gt;</span>
+      <span class="tag">&lt;nav&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="str">"/"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="str">"/about"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/Link&gt;</span>
+      <span class="tag">&lt;/nav&gt;</span>
+      <span class="tag">&lt;Routes&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/"</span> <span class="attr">element</span>={<span class="tag">&lt;Home /&gt;</span>} <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/about"</span> <span class="attr">element</span>={<span class="tag">&lt;About /&gt;</span>} <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/user/:id"</span> <span class="attr">element</span>={<span class="tag">&lt;UserProfile /&gt;</span>} <span class="tag">/&gt;</span>
+      <span class="tag">&lt;/Routes&gt;</span>
+    <span class="tag">&lt;/BrowserRouter&gt;</span>
+  );
+}</div>
+        </div>
+        <div class="diagram-box">
+          <div class="diagram-title">Router Types</div>
+          <table class="cmp-table">
+            <tr><th>Router</th><th>URL Style</th><th>Use Case</th></tr>
+            <tr><td><code style="font-family:monospace;color:var(--accent5)">BrowserRouter</code></td><td>/about</td><td>Web apps (most common)</td></tr>
+            <tr><td><code style="font-family:monospace;color:var(--accent5)">HashRouter</code></td><td>/#/about</td><td>Static hosting / legacy</td></tr>
+            <tr><td><code style="font-family:monospace;color:var(--accent5)">MemoryRouter</code></td><td>In memory only</td><td>Tests / non-browser envs</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num rose">Q22</span>
+        <span class="q-text">useNavigate vs useParams vs useLocation?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <div class="hooks-grid">
+          <div class="hook-card"><div class="hook-name" style="color:var(--accent5)">useNavigate()</div><div class="hook-desc">Programmatically navigate: <code style="font-family:monospace;font-size:0.75rem">navigate('/home')</code></div></div>
+          <div class="hook-card"><div class="hook-name" style="color:var(--accent5)">useParams()</div><div class="hook-desc">Access URL params: <code style="font-family:monospace;font-size:0.75rem">const {id} = useParams()</code></div></div>
+          <div class="hook-card"><div class="hook-name" style="color:var(--accent5)">useLocation()</div><div class="hook-desc">Read current URL, pathname, search, state</div></div>
+          <div class="hook-card"><div class="hook-name" style="color:var(--accent5)">useSearchParams()</div><div class="hook-desc">Read/write URL query string params</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- SECTION 7: ADVANCED -->
+<section class="section" id="advanced">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(0,212,255,0.1)">🧠</div>
+    Advanced Concepts
+  </div>
+  <p class="section-sub">Topics that separate mid-level from senior candidates.</p>
+
+  <div class="qa-list">
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q23</span>
+        <span class="q-text">What are Error Boundaries in React?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>Error Boundaries are class components that catch JavaScript errors anywhere in the child component tree and display a fallback UI instead of crashing the whole app. They only catch errors during render, lifecycle methods, and constructors.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Error Boundary</div></div>
+          <div class="code-content"><span class="kw">class</span> <span class="fn">ErrorBoundary</span> <span class="kw">extends</span> React.Component {
+  state = { hasError: <span class="kw">false</span> };
+
+  <span class="kw">static</span> <span class="fn">getDerivedStateFromError</span>() {
+    <span class="kw">return</span> { hasError: <span class="kw">true</span> };
+  }
+
+  <span class="fn">render</span>() {
+    <span class="kw">if</span> (<span class="kw">this</span>.state.hasError)
+      <span class="kw">return</span> <span class="tag">&lt;h2&gt;</span>Something went wrong<span class="tag">&lt;/h2&gt;</span>;
+    <span class="kw">return</span> <span class="kw">this</span>.props.children;
+  }
+}
+<span class="cmt">// Usage: wrap any component tree</span>
+<span class="tag">&lt;ErrorBoundary&gt;</span><span class="tag">&lt;RiskyComponent /&gt;</span><span class="tag">&lt;/ErrorBoundary&gt;</span></div>
+        </div>
+        <div class="info-box note"><strong>📝 Note</strong>Error Boundaries do NOT catch errors in event handlers (use try/catch there), async code, or SSR.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q24</span>
+        <span class="q-text">What are Higher-Order Components (HOCs)?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>A <strong>HOC</strong> is a function that takes a component and returns a new component with additional functionality. It's a pattern for reusing component logic (like authentication checks, analytics, theming).</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">HOC Pattern</div></div>
+          <div class="code-content"><span class="cmt">// HOC: adds authentication check</span>
+<span class="kw">function</span> <span class="fn">withAuth</span>(WrappedComponent) {
+  <span class="kw">return</span> <span class="kw">function</span> <span class="fn">AuthWrapper</span>(props) {
+    <span class="kw">const</span> isLoggedIn = <span class="fn">useAuth</span>();
+    <span class="kw">if</span> (!isLoggedIn) <span class="kw">return</span> <span class="tag">&lt;Redirect</span> <span class="attr">to</span>=<span class="str">"/login"</span> <span class="tag">/&gt;</span>;
+    <span class="kw">return</span> <span class="tag">&lt;WrappedComponent</span> {...props} <span class="tag">/&gt;</span>;
+  };
+}
+<span class="kw">const</span> ProtectedDashboard = <span class="fn">withAuth</span>(Dashboard);</div>
+        </div>
+        <div class="info-box tip"><strong>💡 Modern Alternative</strong>In modern React, Custom Hooks usually replace HOCs. HOCs are still common in older codebases and libraries like Redux's <code style="font-family:monospace">connect()</code>.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q25</span>
+        <span class="q-text">What is React Fiber? What problem does it solve?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><strong>React Fiber</strong> is a complete rewrite of React's core reconciliation algorithm introduced in React 16. The old synchronous Stack Reconciler couldn't interrupt rendering — causing dropped frames and janky animations for complex UIs.</p>
+        <div class="diagram-box">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+            <div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--accent5);margin-bottom:0.75rem">❌ Old Stack Reconciler</div>
+              <div style="background:rgba(244,63,94,0.07);border:1px solid rgba(244,63,94,0.2);border-radius:8px;padding:0.75rem;font-size:0.8rem;color:var(--text2)">
+                <div style="margin-bottom:0.5rem">• Synchronous — can't interrupt</div>
+                <div style="margin-bottom:0.5rem">• High priority & low priority work treated same</div>
+                <div>• Dropped frames on heavy renders</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--accent4);margin-bottom:0.75rem">✅ Fiber Architecture</div>
+              <div style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:0.75rem;font-size:0.8rem;color:var(--text2)">
+                <div style="margin-bottom:0.5rem">• Interruptible rendering</div>
+                <div style="margin-bottom:0.5rem">• Priority-based scheduling</div>
+                <div>• Enables Concurrent Mode, Suspense, Transitions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q26</span>
+        <span class="q-text">What are Portals in React?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><strong>Portals</strong> let you render a child component into a different DOM node outside the parent's DOM hierarchy — while still being in React's component tree. Perfect for modals, tooltips, dropdowns.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">React Portal for Modal</div></div>
+          <div class="code-content"><span class="kw">import</span> { createPortal } <span class="kw">from</span> <span class="str">'react-dom'</span>;
+
+<span class="kw">function</span> <span class="fn">Modal</span>({ children }) {
+  <span class="kw">return</span> <span class="fn">createPortal</span>(
+    <span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="str">"modal"</span><span class="tag">&gt;</span>{children}<span class="tag">&lt;/div&gt;</span>,
+    document.<span class="fn">getElementById</span>(<span class="str">'modal-root'</span>) <span class="cmt">// outside #root</span>
+  );
+}
+<span class="cmt">// In HTML: &lt;div id="modal-root"&gt;&lt;/div&gt; (sibling of #root)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q27</span>
+        <span class="q-text">What is the key prop? Why not use array index as key?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p>The <strong>key prop</strong> uniquely identifies list items so React can match them across renders for efficient reconciliation. Keys must be <em>unique among siblings</em> and <em>stable</em>.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Keys — Right vs Wrong</div></div>
+          <div class="code-content"><span class="cmt">// ❌ WRONG — index as key (breaks on add/remove/sort)</span>
+{items.<span class="fn">map</span>((item, <span class="fn">index</span>) => (
+  <span class="tag">&lt;ListItem</span> <span class="attr">key</span>={index} item={item} <span class="tag">/&gt;</span>
+))}
+
+<span class="cmt">// ✅ CORRECT — stable unique ID as key</span>
+{items.<span class="fn">map</span>((item) => (
+  <span class="tag">&lt;ListItem</span> <span class="attr">key</span>={item.id} item={item} <span class="tag">/&gt;</span>
+))}</div>
+        </div>
+        <div class="info-box warn"><strong>⚠️ Why Index Keys Break Things</strong>When you add/remove items, index-keyed components get the wrong state (a removed item's state is now on the next item). Use stable, unique IDs always.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q28</span>
+        <span class="q-text">What is Server-Side Rendering (SSR) vs Client-Side Rendering (CSR)?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <div class="diagram-box">
+          <table class="cmp-table">
+            <tr><th>Feature</th><th>CSR (default React)</th><th>SSR (Next.js)</th></tr>
+            <tr><td>Initial render</td><td>Browser</td><td>Server</td></tr>
+            <tr><td>Initial load</td><td>Slower (blank page first)</td><td>Faster (HTML ready)</td></tr>
+            <tr><td>SEO</td><td>⚠️ Poor</td><td>✅ Excellent</td></tr>
+            <tr><td>Interactivity</td><td>Instant after load</td><td>After hydration</td></tr>
+            <tr><td>Use case</td><td>Dashboards, apps</td><td>Marketing, e-commerce</td></tr>
+          </table>
+        </div>
+        <div class="info-box note"><strong>📝 Also know:</strong> <strong>SSG</strong> (Static Site Generation) — pages pre-built at build time. Fastest option. Use for blogs, docs. <strong>ISR</strong> (Incremental Static Regeneration) — static pages that can be revalidated.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q29</span>
+        <span class="q-text">What are React Fragments? Why use them?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <p><strong>React Fragments</strong> let you group multiple elements without adding an extra DOM node. Useful when a component must return multiple siblings but you don't want a wrapper <code style="font-family:monospace">&lt;div&gt;</code>.</p>
+        <div class="code-block">
+          <div class="code-bar"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div><div class="code-lang">Fragments</div></div>
+          <div class="code-content"><span class="cmt">// Shorthand syntax (most common)</span>
+<span class="kw">return</span> (
+  <span class="tag">&lt;&gt;</span>
+    <span class="tag">&lt;Header /&gt;</span>
+    <span class="tag">&lt;Main /&gt;</span>
+    <span class="tag">&lt;Footer /&gt;</span>
+  <span class="tag">&lt;/&gt;</span>
+);
+
+<span class="cmt">// Explicit (use when you need a key prop)</span>
+<span class="kw">return</span> (
+  <span class="tag">&lt;React.Fragment</span> <span class="attr">key</span>={item.id}<span class="tag">&gt;</span>
+    <span class="tag">&lt;dt&gt;</span>{item.term}<span class="tag">&lt;/dt&gt;</span>
+    <span class="tag">&lt;dd&gt;</span>{item.def}<span class="tag">&lt;/dd&gt;</span>
+  <span class="tag">&lt;/React.Fragment&gt;</span>
+);</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleCard(this)">
+        <span class="q-num">Q30</span>
+        <span class="q-text">What is the difference between SPA and MPA?</span>
+        <span class="qa-toggle">▾</span>
+      </div>
+      <div class="qa-body">
+        <div class="diagram-box">
+          <table class="cmp-table">
+            <tr><th>Feature</th><th>SPA (React default)</th><th>MPA (Traditional)</th></tr>
+            <tr><td>Page loads</td><td>Single HTML load</td><td>Full reload per page</td></tr>
+            <tr><td>Navigation</td><td>Client-side (instant)</td><td>Server request</td></tr>
+            <tr><td>SEO (without SSR)</td><td>⚠️ Challenging</td><td>✅ Natural</td></tr>
+            <tr><td>Initial load</td><td>Slow (large bundle)</td><td>Fast (small HTML)</td></tr>
+            <tr><td>UX</td><td>App-like, smooth</td><td>Page flashes</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- CHEAT SHEET -->
+<section class="section" id="cheatsheet">
+  <div class="section-title">
+    <div class="icon" style="background:rgba(245,158,11,0.1)">📋</div>
+    Quick Reference Cheat Sheet
+  </div>
+  <p class="section-sub">Everything at a glance — perfect for last-minute review.</p>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <div class="cheat-header" style="color:var(--accent)">⚛️ Core Hooks</div>
+      <div class="cheat-body">
+        <div class="cheat-item"><span class="cheat-code">useState</span><span class="cheat-desc">Local component state</span></div>
+        <div class="cheat-item"><span class="cheat-code">useEffect</span><span class="cheat-desc">Side effects after render</span></div>
+        <div class="cheat-item"><span class="cheat-code">useContext</span><span class="cheat-desc">Consume Context value</span></div>
+        <div class="cheat-item"><span class="cheat-code">useReducer</span><span class="cheat-desc">Complex state logic</span></div>
+        <div class="cheat-item"><span class="cheat-code">useRef</span><span class="cheat-desc">DOM refs / mutable values</span></div>
+        <div class="cheat-item"><span class="cheat-code">useMemo</span><span class="cheat-desc">Memoize computed values</span></div>
+        <div class="cheat-item"><span class="cheat-code">useCallback</span><span class="cheat-desc">Memoize functions</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header" style="color:#a78bfa">🔄 Lifecycle (Hooks)</div>
+      <div class="cheat-body">
+        <div class="cheat-item"><span class="cheat-code">useEffect(fn,[])</span><span class="cheat-desc">componentDidMount</span></div>
+        <div class="cheat-item"><span class="cheat-code">useEffect(fn,[dep])</span><span class="cheat-desc">componentDidUpdate</span></div>
+        <div class="cheat-item"><span class="cheat-code">return () =></span><span class="cheat-desc">componentWillUnmount</span></div>
+        <div class="cheat-item"><span class="cheat-code">useLayoutEffect</span><span class="cheat-desc">Before browser paint (sync)</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header" style="color:var(--accent4)">⚡ Performance</div>
+      <div class="cheat-body">
+        <div class="cheat-item"><span class="cheat-code">React.memo</span><span class="cheat-desc">Skip re-render if props unchanged</span></div>
+        <div class="cheat-item"><span class="cheat-code">useMemo</span><span class="cheat-desc">Cache expensive calculation</span></div>
+        <div class="cheat-item"><span class="cheat-code">useCallback</span><span class="cheat-desc">Stable function reference</span></div>
+        <div class="cheat-item"><span class="cheat-code">React.lazy</span><span class="cheat-desc">Code split components</span></div>
+        <div class="cheat-item"><span class="cheat-code">Suspense</span><span class="cheat-desc">Fallback while loading</span></div>
+        <div class="cheat-item"><span class="cheat-code">react-window</span><span class="cheat-desc">Virtualize long lists</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header" style="color:var(--accent3)">🗺️ React Router v6</div>
+      <div class="cheat-body">
+        <div class="cheat-item"><span class="cheat-code">BrowserRouter</span><span class="cheat-desc">App wrapper for routing</span></div>
+        <div class="cheat-item"><span class="cheat-code">Routes + Route</span><span class="cheat-desc">Define route paths</span></div>
+        <div class="cheat-item"><span class="cheat-code">Link</span><span class="cheat-desc">Client-side navigation</span></div>
+        <div class="cheat-item"><span class="cheat-code">useNavigate</span><span class="cheat-desc">Programmatic navigation</span></div>
+        <div class="cheat-item"><span class="cheat-code">useParams</span><span class="cheat-desc">URL parameters</span></div>
+        <div class="cheat-item"><span class="cheat-code">useLocation</span><span class="cheat-desc">Current URL info</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header" style="color:var(--accent5)">🧠 Advanced Patterns</div>
+      <div class="cheat-body">
+        <div class="cheat-item"><span class="cheat-code">HOC</span><span class="cheat-desc">fn(Component) → Component</span></div>
+        <div class="cheat-item"><span class="cheat-code">Custom Hook</span><span class="cheat-desc">function useXxx() { ... }</span></div>
+        <div class="cheat-item"><span class="cheat-code">ErrorBoundary</span><span class="cheat-desc">Catch render errors</span></div>
+        <div class="cheat-item"><span class="cheat-code">Portal</span><span class="cheat-desc">Render outside DOM parent</span></div>
+        <div class="cheat-item"><span class="cheat-code">Fragment</span><span class="cheat-desc">&lt;&gt;&lt;/&gt; — no wrapper div</span></div>
+        <div class="cheat-item"><span class="cheat-code">Fiber</span><span class="cheat-desc">Interruptible reconciler</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header" style="color:#22d3ee">📝 Key Interview Gotchas</div>
+      <div class="cheat-body">
+        <div class="cheat-item"><span class="cheat-code">keys</span><span class="cheat-desc">Never use array index as key</span></div>
+        <div class="cheat-item"><span class="cheat-code">mutation</span><span class="cheat-desc">Never mutate state directly</span></div>
+        <div class="cheat-item"><span class="cheat-code">hooks rules</span><span class="cheat-desc">Top level only, React fns only</span></div>
+        <div class="cheat-item"><span class="cheat-code">useEffect dep</span><span class="cheat-desc">Missing deps → stale closures</span></div>
+        <div class="cheat-item"><span class="cheat-code">className</span><span class="cheat-desc">JSX uses className not class</span></div>
+        <div class="cheat-item"><span class="cheat-code">re-renders</span><span class="cheat-desc">State & prop changes trigger it</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <p>Built for React.js Interview Prep · Sources: <span>InterviewBit · GreatFrontEnd · GeeksforGeeks · Toptal</span> · Updated 2025</p>
+  <p style="margin-top:0.5rem">Press <span>Ctrl/Cmd + P</span> → Save as PDF to export this guide</p>
+</footer>
+
+<script>
+  function toggleCard(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+  // Open all on print
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.qa-card').forEach(c => c.classList.add('open'));
+  });
+  // Smooth sticky nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--accent)' : '';
+      a.style.borderBottomColor = a.getAttribute('href') === '#'+current ? 'var(--accent)' : 'transparent';
+    });
+  });
+</script>
+</body>
+</html>
